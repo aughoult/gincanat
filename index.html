@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARQUIVO 01</title>
+  <style>
+    body {
+      background-color: #050505;
+      color: #d4d4d4;
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .caixa {
+      max-width: 500px;
+      border: 1px solid #2a2a2a;
+      padding: 32px;
+      background: #0a0a0a;
+    }
+    h1 {
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: #888;
+      margin-bottom: 24px;
+    }
+    p {
+      line-height: 1.6;
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+    input {
+      background: #000;
+      border: 1px solid #444;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 10px 14px;
+      width: 80%;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    input:focus {
+      border-color: #fff;
+    }
+    button {
+      background: #fff;
+      color: #000;
+      border: none;
+      font-family: inherit;
+      font-weight: bold;
+      padding: 10px 24px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+    button:hover {
+      background: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="caixa">
+    <h1>[ FASE 01 ]</h1>
+    <p>
+      As luzes se apagam. O silêncio toma conta da sala.<br>
+      Mas antes da primeira cena começar, existe um som que marca o início.<br><br>
+      O que é?
+    </p>
+    <form onsubmit="verificar(event)">
+      <input type="text" id="resposta" placeholder="Digite a resposta..." autocomplete="off" required>
+      <br>
+      <button type="submit">AVANÇAR</button>
+    </form>
+  </div>
+
+  <script>
+    function verificar(e) {
+      e.preventDefault();
+      // Remove espaços, acentos e coloca tudo em minúsculo
+      let texto = document.getElementById("resposta").value
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, "");
+
+      // Redireciona para o arquivo com o nome da resposta
+      window.location.href = texto + ".html";
+    }
+  </script>
+</body>
+</html>
